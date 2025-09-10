@@ -1,0 +1,60 @@
+<div class="container mt-4 form-container">
+  <h2 class="requirements-heading">Requirements</h2>
+  <div class="styled-divider"></div>
+  <div class="row">
+    <div class="col-md-6">
+      <label for="search" class="form-label">Search by:</label>
+      <input type="text" class="form-control" id="search" placeholder="Requirement Title" [(ngModel)]="searchTitle"
+        (input)="onSearchTitleChange()">
+    </div>
+    <div class="col-md-6 text-end">
+      <label for="status" class="form-label">Filter by Status:</label>
+      <select class="form-select" id="status" [(ngModel)]="filterStatus" (change)="onFilterStatusChange()">
+        <option value="all">All Status</option>
+        <option value="open">Open</option>
+        <option value="closed">Closed</option>
+      </select>
+    </div>
+  </div>
+  <table class="table table-bordered table-hover mt-4 shadow-sm">
+    <thead class="table-custom-header">
+      <tr>
+        <th class="text-center">S.NO</th>
+        <th class="text-center">Title</th>
+        <th class="text-center">Department</th>
+        <th class="text-center">Duration</th>
+        <th class="text-center">Mode</th>
+        <th class="text-center">Status</th>
+        <th class="text-center">Trainer Assigned</th>
+        <th class="text-center">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let requirement of filteredRequirements; let i = index">
+        <td class="text-center">{{ i + 1 }}</td>
+        <td class="text-center">{{ requirement.title }}</td>
+        <td class="text-center">{{ requirement.department }}</td>
+        <td class="text-center">{{ requirement.duration }}</td>
+        <td class="text-center">{{ requirement.mode }}</td>
+        <td class="text-center">{{ requirement.status }}</td>
+        <td class="text-center">{{ requirement.trainer ? requirement.trainer.name : 'Not Assigned' }}</td>
+        <td class="text-center">
+          <button class="btn btn-success btn-sm custom-btn"
+            (click)="editRequirement(requirement.requirementId)">Edit</button>
+          <button class="btn btn-danger btn-sm custom-btn"
+            (click)="confirmDelete(requirement.requirementId)">Delete</button>
+          <button class="btn btn-primary btn-sm custom-btn" *ngIf="requirement.trainer"
+            (click)="viewTrainer(requirement.requirementId)">View</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="custom-modal" *ngIf="requirementIdToDelete">
+    <div class="custom-modal-content">
+      <h5 class="custom-modal-title">Are you sure you want to delete this requirement?</h5>
+      <button class="btn btn-danger custom-btn" (click)="deleteRequirement()">Delete</button>
+      <button class="btn btn-secondary custom-btn" (click)="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,73 @@
+<div class="container mt-4">
+  <h3 class="text-center title">Available Requirements</h3>
+  <div class="styled-divider"></div>
+  <table class="table table-bordered text-center">
+    <thead class="table-header">
+      <tr>
+        <th>S.No</th>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Department</th>
+        <th>Duration</th>
+        <th>Status</th>
+        <th>Trainer Assigned</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngIf="requirements.length === 0">
+        <td colspan="8">Oops! No records found</td>
+      </tr>
+      <tr *ngFor="let item of requirements; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ item.title }}</td>
+        <td>{{ item.description }}</td>
+        <td>{{ item.department }}</td>
+        <td>{{ item.duration }}</td>
+        <td>{{ item.status }}</td>
+        <td>{{ getTrainerName(item.trainer?.trainerId)}}</td>
+        <td>
+          <button *ngIf="!item.trainer?.name" class="btn btn-assign-trainer" (click)="openModal(i)">
+            Assign Trainer
+          </button>
+          <button *ngIf="item.trainer?.name" class="btn btn-danger" (click)="removeTrainer(i)">
+            Remove Trainer
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Modal -->
+<div #modal class="modal" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Assign Trainer</h5>
+        <button type="button" class="close" (click)="closeModal()" aria-label="Close">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>Select a trainer to assign to title:</p>
+        <form [formGroup]="requirementForm">
+          <input type="text" class="form-control" placeholder="Search by Name or Expertise"
+            formControlName="searchQuery">
+        </form>
+        <ul *ngIf="filteredTrainers.length > 0">
+          <li *ngFor="let trainer of filteredTrainers" (click)="selectTrainer(trainer)"
+            [class.selected]="trainer === selectedTrainer">
+            {{ trainer.name }} ({{ trainer.expertise }})
+          </li>
+        </ul>
+        <p *ngIf="filteredTrainers.length === 0 && requirementForm.get('searchQuery')?.value">No trainers found</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" (click)="assignTrainer()"
+          [disabled]="!selectedTrainer">Assign</button>
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

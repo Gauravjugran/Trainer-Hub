@@ -1,0 +1,112 @@
+.styled-divider {
+  height: 2px;
+  background: linear-gradient(to right, navy, grey);
+  margin: 10px 0;
+}
+
+.form-container {
+  padding: 20px;
+  border-radius: 15px; /* Increased border-radius for more curvy edges */
+  width: 50%;
+  margin: auto;
+  background-color: #eae8e8e3; /* Updated background color */
+  box-shadow: 0 0 10px navy !important; /* Added navy box shadow */
+  border: 2px solid
+  
+}
+
+.login-page {
+  height: 100vh;
+}
+
+.custom-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.custom-modal-content {
+  background-color: white;
+  padding: 20px;
+  border-radius: 15px; /* Increased border-radius for more curvy edges */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.custom-modal-title {
+  margin-bottom: 10px;
+}
+
+.form-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.form-group {
+  flex: 1;
+  margin-right: 10px;
+}
+
+.form-group:last-child {
+  margin-right: 0;
+}
+
+.form-heading {
+  color: navy;
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center; /* Center align the heading */
+}
+
+.form-group label {
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 3px;
+}
+
+.form-control {
+  border: none;
+  border-bottom: 1px solid #9253cd;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  padding-left: 10px;
+  margin-bottom: 5px;
+  background-color: transparent; /* Set background to transparent */
+}
+
+.form-control::placeholder {
+  padding-left: 0;
+  background-color: transparent; /* Ensure placeholder background is transparent */
+  text-align: left;
+}
+
+.form-control:focus {
+  border-bottom: 2px solid #9253cd;
+  box-shadow: none;
+}
+
+.description-field {
+  margin: 0;
+  padding-top: 8px;
+  resize: none;
+  overflow: hidden;
+  height: 34px;
+  margin-bottom: 5px;
+  background-color: transparent; /* Ensure text area background is transparent */
+}
+
+.btn-primary {
+  background-color: rgb(48, 48, 146);
+  border-color: rgb(62, 62, 153);
+  margin-left: 220px;
+}
+.asterisk{
+  color:red;
+}

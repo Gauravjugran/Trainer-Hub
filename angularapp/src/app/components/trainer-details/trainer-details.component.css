@@ -1,0 +1,137 @@
+.container {
+  padding-top: 60px; /* Moved containers down */
+  background-color: #eae8e8e3; /* Background color for the container */
+  border-radius: 15px; /* Curvy edges for the container */
+  box-shadow: 0 0 10px navy; /* Navy blue box shadow */
+  border: 2px solid navy; /* Navy blue border line */
+}
+
+.card {
+  margin-bottom: 20px;
+  border: 2px solid navy; /* Navy blue border */
+  box-shadow: 0 8px 16px rgba(0, 0, 128, 0.6); /* Wider navy blue box shadow */
+  display: flex;
+  flex-direction: column;
+  background-color: #eae8e8e3; /* Background color for the card */
+}
+
+.card-body {
+  padding: 20px;
+  flex: 1; /* Ensure equal height */
+}
+
+.card-title {
+  font-weight: bold; /* Making the card titles bold */
+  margin-left: 158px;
+}
+
+.bold-label {
+  font-weight: bold; /* Class to make specific labels bold */
+}
+
+.styled-divider {
+  height: 2px;
+  background: linear-gradient(to right, navy, grey);
+  margin: 10px 0;
+  border-radius: 5px; /* Added rounded corners */
+}
+
+.full-width {
+  width: 100%; /* Make divider span full width */
+}
+
+.text-center {
+  text-align: center;
+}
+
+.btn {
+  margin-top: 10px;
+  background-color: rgb(48, 48, 146); /* Updated button color */
+  border-color: rgb(48, 48, 146); /* Updated border color */
+  padding: 1.5px 5px; /* Increased padding for larger button */
+  font-size: 1.2rem; /* Increased font size for button text */
+  margin-left: 180px;
+}
+
+/* Styling for the Trainer Details heading */
+h2.heading {
+  color: navy;
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Arrow container */
+.arrow-container {
+  position: relative;
+  padding: 0; /* Remove extra space */
+}
+
+.arrow-tail {
+  width: 25px; /* Reduced length of the arrow tail */
+  height: 4px; /* Bold tail */
+  background-color: navy;
+  margin-right: -4px; /* Reduce space between tail and head */
+}
+
+.arrow-head {
+  width: 0;
+  height: 0;
+  border-top: 15px solid transparent;
+  border-bottom: 15px solid transparent;
+  border-left: 15px solid navy;
+  margin-left: -4px; /* Reduce space between tail and head */
+}
+
+/* Popup Styles */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-content {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.popup-content button {
+  margin: 10px;
+}
+
+.content-container {
+  margin-bottom: 10px; /* Optional margin */
+}
+
+.custom-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.custom-modal-content {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.custom-modal-title {
+  margin-bottom: 10px;
+  font-size: 18px; /* Increased font size */
+}

@@ -1,0 +1,100 @@
+<div class="container mt-5">
+  <form [formGroup]="trainerForm" (ngSubmit)="addOrUpdate()" novalidate class="custom-form">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="mb-0 form-heading">{{ trainerId ? 'Edit Trainer' : 'Add New Trainer' }}</h2>
+      <button class="btn btn-secondary ms-3" routerLink="/view-trainer">Back</button>
+    </div>
+    <div class="styled-divider"></div>
+
+    <div class="mb-3">
+      <label for="name" class="form-label">
+        Name:<span class="asterisk"> *</span>
+      </label>
+      <input type="text" id="name" class="form-control custom-input" formControlName="name" placeholder="Enter name" />
+      <div *ngIf="trainerForm.get('name')?.touched && trainerForm.get('name')?.invalid" class="text-danger">
+        <div *ngIf="trainerForm.get('name')?.errors?.required">Name is required.</div>
+      </div>
+      <div style="color: red" *ngIf="trainerForm.get('name')?.errors?.pattern">Trainer name must contain alphabets only.
+      </div>
+    </div>
+    <div class="mb-3">
+      <label for="email" class="form-label">
+        Email:<span class="asterisk"> *</span>
+      </label>
+      <input type="email" id="email" class="form-control custom-input" formControlName="email"
+        placeholder="Enter email" />
+      <div *ngIf="trainerForm.get('email')?.touched && trainerForm.get('email')?.invalid" class="text-danger">
+        Please provide a valid email.
+      </div>
+    </div>
+    <div class="flex-container mb-3">
+      <div class="flex-item">
+        <label for="phone" class="form-label">
+          Phone:<span class="asterisk"> *</span>
+        </label>
+        <input type="text" id="phone" class="form-control custom-input" formControlName="phone"
+          placeholder="Enter phone number" />
+        <div *ngIf="trainerForm.get('phone')?.touched && trainerForm.get('phone')?.invalid" class="text-danger">
+          Please provide a valid 10-digit phone number.
+        </div>
+      </div>
+      <div class="flex-item">
+        <label for="expertise" class="form-label">
+          Expertise:<span class="asterisk"> *</span>
+        </label>
+        <input type="text" id="expertise" class="form-control custom-input" formControlName="expertise"
+          placeholder="Enter expertise" />
+        <div *ngIf="trainerForm.get('expertise')?.touched && trainerForm.get('expertise')?.invalid" class="text-danger">
+          Expertise is required.
+        </div>
+      </div>
+    </div>
+    <div class="flex-container mb-3">
+      <div class="flex-item">
+        <label for="experience" class="form-label">
+          Experience (in Years):<span class="asterisk"> *</span>
+        </label>
+        <input type="number" id="experience" class="form-control custom-input" formControlName="experience"
+          placeholder="Enter experience in years" />
+        <div *ngIf="trainerForm.get('experience')?.touched && trainerForm.get('experience')?.invalid"
+          class="text-danger">
+          <div *ngIf="trainerForm.get('experience')?.errors?.required">Experience is required.</div>
+          <div *ngIf="trainerForm.get('experience')?.errors?.min">Experience should not be negative.</div>
+        </div>
+      </div>
+      <div class="flex-item">
+        <label for="certification" class="form-label">
+          Certification:<span class="asterisk"> *</span>
+        </label>
+        <input type="text" id="certification" class="form-control custom-input" formControlName="certification"
+          placeholder="Enter certifications" />
+        <div *ngIf="trainerForm.get('certification')?.touched && trainerForm.get('certification')?.invalid"
+          class="text-danger">
+          Certification is required.
+        </div>
+      </div>
+    </div>
+    <div class="flex-container mb-3">
+      <div class="flex-item">
+        <label for="resume" class="form-label">
+          Resume:<span class="asterisk"> *</span>
+        </label>
+        <input type="file" id="resume" class="form-control custom-input" formControlName="resume"
+          (change)="onFileChange($event)" />
+        <div *ngIf="trainerForm.get('resume')?.touched && trainerForm.get('resume')?.invalid" class="text-danger">
+          Resume is required.
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="trainerForm.invalid">{{ trainerId ? 'Update Trainer' :
+      'Add Trainer' }}</button>
+  </form>
+</div>
+<div class="custom-modal" *ngIf="successMessage">
+  <div class="custom-modal-content">
+    <h5 class="custom-modal-title">Success</h5>
+    <p>{{ successMessage }}</p>
+    <button class="btn btn-primary" (click)="closePopup()">Ok</button>
+  </div>
+</div>

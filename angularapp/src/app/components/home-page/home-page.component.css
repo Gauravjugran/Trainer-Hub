@@ -1,0 +1,18 @@
+.backImage {
+  background-image: url('src/assets/images/homepage.webp');
+  background-size: cover;
+  background-position: center;
+  height: 90%; /* Reduced height */
+  width: 90%;  /* Reduced width */
+  position: absolute;
+  top: 50px;  /* Move image further down from the top */
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 15px; /* Added border-radius for curvy corners */
+}
+
+.styled-divider {
+  height: 2px;
+  background: linear-gradient(to right, navy, grey);
+  margin: 20px 0;
+}

@@ -1,0 +1,38 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<div class="outer-container mt-4">
+  <h3 class="text-center text-primary">Selected Trainers</h3>
+  <div class="styled-divider"></div>
+  <div *ngIf="currentRequirement; else noRecords">
+    <div class="button-container">
+      <button class="btn btn-secondary previous-button" (click)="goToPreviousTrainer()" [disabled]="currentIndex === 0">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <div class="trainer-box mt-3">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">{{ currentRequirement.trainer?.name }}</h5>
+            <p><span class="bold-label">Email: </span> <a href="mailto:{{ currentRequirement.trainer?.email }}">{{
+                currentRequirement.trainer?.email }}</a></p>
+            <p><span class="bold-label">Phone:</span> {{ currentRequirement.trainer?.phone }}</p>
+            <p><span class="bold-label">Expertise:</span> {{ currentRequirement.trainer?.expertise }}</p>
+            <p><span class="bold-label">Experience:</span> {{ currentRequirement.trainer?.experience }}</p>
+            <p><span class="bold-label">Certification:</span> {{ currentRequirement.trainer?.certification }}</p>
+            <p><span class="bold-label">Requirement Title:</span> {{ currentRequirement?.title }}</p>
+            <p><span class="bold-label">Status:</span> <span class="text-success">{{ currentRequirement.status }}</span>
+            </p>
+            <button class="btn btn-success btn-sm btn-review"
+              [routerLink]="['/add-feedback', currentRequirement.trainer?.trainerId]">Write a Review</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-secondary next-button" (click)="goToNextTrainer()"
+        [disabled]="currentIndex === requirements.length - 1">
+        <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+  <ng-template #noRecords>
+    <p class="text-center mt-4" style="color: black;">Oops! No records found</p>
+  </ng-template>
+</div>

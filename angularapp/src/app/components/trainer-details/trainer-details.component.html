@@ -1,0 +1,72 @@
+<div class="container mt-4">
+  <h2 class="heading text-center">Trainer Details</h2>
+  <div class="styled-divider full-width"></div>
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">{{ requirement.trainer?.name }}</h5>
+          <div class="styled-divider full-width"></div>
+          <div class="content-container">
+            <p><span class="bold-label">Email:</span> <a href="mailto:{{ requirement.trainer?.email }}">{{
+                requirement.trainer?.email }}</a></p>
+            <p><span class="bold-label">Phone:</span> {{ requirement.trainer?.phone }}</p>
+            <p><span class="bold-label">Expertise:</span> {{ requirement.trainer?.expertise }}</p>
+            <p><span class="bold-label">Experience:</span> {{ requirement.trainer?.experience }}</p>
+            <p><span class="bold-label">Certification:</span> {{ requirement.trainer?.certification }}</p>
+            <div class="styled-divider full-width"></div>
+          </div>
+          <button class="btn btn-primary btn-sm" (click)="viewResume(requirement.trainer?.resume)">View Resume</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-1 d-flex justify-content-center align-items-center arrow-container">
+      <div class="arrow-tail"></div>
+      <div class="arrow-head"></div>
+    </div>
+
+    <div class="col-md-5">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Requirement Details</h5>
+          <div class="styled-divider full-width"></div>
+          <div class="content-container">
+            <div class="row">
+              <div class="col-md-6">
+                <p><span class="bold-label">Title:</span> {{ requirement.title }}</p>
+                <p><span class="bold-label">Description:</span> {{ requirement.description }}</p>
+              </div>
+              <div class="col-md-6">
+                <p><span class="bold-label">Budget:</span> ${{ requirement.budget }}</p>
+                <p><span class="bold-label">Requirement Status:</span> {{ requirement.status }}</p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <p><span class="bold-label">Department:</span> {{ requirement.department }}</p>
+              </div>
+              <div class="col-md-6">
+                <p><span class="bold-label">Skill Level:</span> {{ requirement.skillLevel }}</p>
+              </div>
+            </div>
+            <p><span class="bold-label">Duration:</span> {{ requirement.duration }} hours</p>
+            <p><span class="bold-label">Mode:</span> {{ requirement.mode }}</p>
+            <p><span class="bold-label">Location:</span> {{ requirement.location }}</p>
+            <div class="styled-divider full-width"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="showModal" class="custom-modal">
+  <div class="custom-modal-content">
+    <h5 class="custom-modal-title">Resume</h5>
+    <div *ngIf="pdfUrl">
+      <iframe [src]="pdfUrl" width="500px" height="500px"></iframe>
+    </div>
+    <button class="btn btn-primary" (click)="closePopup()">Close</button>
+  </div>
+</div>

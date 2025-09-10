@@ -1,0 +1,87 @@
+<div class="wrapper">
+    <div class="container mt-4">
+        <h2 class="text-center mb-4">Feedback Received</h2>
+        <div class="styled-divider"></div>
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label for="category" class="form-label">Filter by Category:</label>
+                <select id="category" class="form-select" (change)="filterFeedbacks($event)">
+                    <option value="all">All Categories</option>
+                    <option value="recent">Recent</option>
+                    <option value="earlier">Earlier</option>
+                </select>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-primary text-center">
+                    <tr>
+                        <th>S.NO</th>
+                        <th>USER NAME</th>
+                        <th>FEEDBACK</th>
+                        <th>POSTED DATE</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngIf="filteredFeedbacks.length === 0">
+                        <td colspan="5" class="text-center">No Data Found</td>
+                    </tr>
+                    <tr *ngFor="let feedback of filteredFeedbacks; let i = index">
+                        <td class="text-center">{{ i + 1 }}</td>
+                        <td>{{ feedback.user.username }}</td>
+                        <td>{{ feedback.feedbackText }}</td>
+                        <td class="text-center">{{ feedback.date }}</td>
+                        <td class="text-center">
+                            <button class="btn btn-show-profile btn-sm me-2" (click)="showProfile(feedback)">Show
+                                Profile</button>
+                            <button class="btn btn-view-trainer btn-sm" (click)="viewTrainerInfo(feedback)">View Trainer
+                                Info</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="modal fade" id="userDetailsModal" tabindex="-1" aria-labelledby="userDetailsModalLabel"
+            aria-hidden="true" [ngClass]="{'show': isUserModalVisible}"
+            [ngStyle]="{'display': isUserModalVisible ? 'block' : 'none'}">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="userDetailsModalLabel">User Details</h5>
+                        <button type="button" class="btn-close" aria-label="Close" (click)="closeUserModal()"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p><strong>Email:</strong> {{ selectedUser?.email }}</p>
+                        <p><strong>Username:</strong> {{ selectedUser?.username }}</p>
+                        <p><strong>Mobile Number:</strong> {{ selectedUser?.mobileNumber }}</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-skyblue" (click)="closeUserModal()">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="trainerDetailsModal" tabindex="-1" aria-labelledby="trainerDetailsModalLabel"
+            aria-hidden="true" [ngClass]="{'show': isTrainerModalVisible}"
+            [ngStyle]="{'display': isTrainerModalVisible ? 'block' : 'none'}">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="trainerDetailsModalLabel">Trainer Details</h5>
+                        <button type="button" class="btn-close" aria-label="Close"
+                            (click)="closeTrainerModal()"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p><strong>Trainer Name:</strong> {{ selectedTrainer?.name }}</p>
+                        <p><strong>Expertise:</strong> {{ selectedTrainer?.expertise }}</p>
+                        <p><strong>Experience:</strong> {{ selectedTrainer?.experience }}</p>
+                        <p><strong>Certification:</strong> {{ selectedTrainer?.certification }}</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-skyblue" (click)="closeTrainerModal()">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

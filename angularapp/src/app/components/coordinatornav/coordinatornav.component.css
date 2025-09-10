@@ -1,0 +1,101 @@
+.navbar-custom {
+  background: linear-gradient(to right, navy, grey);
+  height: 64px;
+}
+
+.navbar-title {
+  color: white;
+  font-size: 26px;
+  margin-right: 70px;
+}
+
+.navbar-subtitle {
+  color: white;
+  font-size: 22px;
+}
+
+.navbar-nav .nav-link {
+  color: white !important;
+  margin-right: 15px;
+  position: relative;
+  font-size: 20px;
+}
+
+.navbar-nav .nav-link:hover .popup {
+  display: block;
+}
+
+.popup {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 2px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  width: 120px;
+}
+
+.popup a {
+  display: block;
+  color: black;
+  padding: 5px 0;
+  text-decoration: none;
+  text-align: center;
+}
+
+.popup a:hover {
+  background-color: #f0f0f0;
+}
+
+.dropdown-symbol {
+  margin-left: 5px;
+  font-size: 12px;
+}
+
+.logout-button {
+  background-color: rgb(228, 13, 13);
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: transform 0.2s;
+  margin-left: 15px;
+  margin-top: 5px;
+  font-size: 18px;
+}
+
+.logout-button:hover {
+  transform: scale(1.1);
+}
+
+.custom-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1050;
+}
+
+.custom-modal-content {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  z-index: 1051;
+}
+
+.custom-modal-title {
+  margin-bottom: 10px;
+  font-size: 18px;
+}

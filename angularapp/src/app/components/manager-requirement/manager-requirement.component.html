@@ -1,0 +1,137 @@
+<div class="container d-flex justify-content-center align-items-center vh-100 custom-margin">
+  <div class="form-container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="mb-0 form-heading">{{ requirementId ? 'Edit Requirement' : 'Create Requirement' }}</h2>
+      <button class="btn btn-secondary ms-3" routerLink="/view-requirements">Back</button>
+    </div>
+    <div class="styled-divider"></div>
+    <form [formGroup]="requirementForm" (ngSubmit)="addRequirement()">
+      <div class="form-group">
+        <label for="title">Title<span class="asterisk"> *</span></label>
+        <input type="text" id="title" formControlName="title" class="form-control" placeholder="Enter title">
+        <div
+          *ngIf="requirementForm.controls.title.invalid && (requirementForm.controls.title.dirty || requirementForm.controls.title.touched)"
+          class="text-danger">
+          <div *ngIf="requirementForm.controls.title.errors?.required">Title is required.</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="description">Description<span class="asterisk"> *</span></label>
+        <textarea id="description" rows="2" formControlName="description" class="form-control description-field"
+          placeholder="Enter description"></textarea>
+        <div
+          *ngIf="requirementForm.controls.description.invalid && (requirementForm.controls.description.dirty || requirementForm.controls.description.touched)"
+          class="text-danger">
+          <div *ngIf="requirementForm.controls.description.errors?.required">Description is required.</div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="department">Department<span class="asterisk"> *</span></label>
+          <input type="text" id="department" formControlName="department" class="form-control"
+            placeholder="Enter department">
+          <div
+            *ngIf="requirementForm.controls.department.invalid && (requirementForm.controls.department.dirty || requirementForm.controls.department.touched)"
+            class="text-danger">
+            <div *ngIf="requirementForm.controls.department.errors?.required">Department is required.</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="duration">Duration (in Months)<span class="asterisk"> *</span></label>
+          <input type="number" id="duration" formControlName="duration" class="form-control"
+            placeholder="Enter duration">
+          <div
+            *ngIf="requirementForm.controls.duration.invalid && (requirementForm.controls.duration.dirty || requirementForm.controls.duration.touched)"
+            class="text-danger">
+            <div *ngIf="requirementForm.controls.duration.errors?.required">Duration is required.</div>
+            <div *ngIf="requirementForm.controls.duration.errors?.min">Duration should not be negative.</div>
+          </div>
+          <div
+            *ngIf="requirementForm.controls.duration.errors?.min && (requirementForm.controls.duration.dirty || requirementForm.controls.duration.touched)"
+            class="text-danger">
+            Duration must be a positive number.
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="mode">Mode<span class="asterisk"> *</span></label>
+          <select id="mode" formControlName="mode" class="form-control">
+            <option value="">Select Mode</option>
+            <option>Online</option>
+            <option>Offline</option>
+          </select>
+          <div
+            *ngIf="requirementForm.controls.mode.invalid && (requirementForm.controls.mode.dirty || requirementForm.controls.mode.touched)"
+            class="text-danger">
+            <div *ngIf="requirementForm.controls.mode.errors?.required">Mode is required.</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="priority">Priority<span class="asterisk"> *</span></label>
+          <select id="priority" formControlName="priority" class="form-control">
+            <option value="">Select Priority</option>
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+          </select>
+          <div
+            *ngIf="requirementForm.controls.priority.invalid && (requirementForm.controls.priority.dirty || requirementForm.controls.priority.touched)"
+            class="text-danger">
+            <div *ngIf="requirementForm.controls.priority.errors?.required">Priority is required.</div>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="location">Location<span class="asterisk"> *</span></label>
+        <input type="text" id="location" formControlName="location" class="form-control" placeholder="Enter location">
+        <div
+          *ngIf="requirementForm.controls.location.invalid && (requirementForm.controls.location.dirty || requirementForm.controls.location.touched)"
+          class="text-danger">
+          <div *ngIf="requirementForm.controls.location.errors?.required">Location is required.</div>
+          <div *ngIf="requirementForm.controls.location.errors?.pattern">Location should not be a digit.</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="skill-level">Skill Level<span class="asterisk"> *</span></label>
+        <select id="skill-level" formControlName="skillLevel" class="form-control">
+          <option value="">Select Skill Level</option>
+          <option>Beginner</option>
+          <option>Intermediate</option>
+          <option>Advanced</option>
+        </select>
+        <div
+          *ngIf="requirementForm.controls.skillLevel.invalid && (requirementForm.controls.skillLevel.dirty || requirementForm.controls.skillLevel.touched)"
+          class="text-danger">
+          <div *ngIf="requirementForm.controls.skillLevel.errors?.required">Skill level is required.</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="budget">Budget<span class="asterisk"> *</span></label>
+        <input type="number" id="budget" formControlName="budget" class="form-control" placeholder="Enter budget">
+        <div
+          *ngIf="requirementForm.controls.budget.invalid && (requirementForm.controls.budget.dirty || requirementForm.controls.budget.touched)"
+          class="text-danger">
+          <div *ngIf="requirementForm.controls.budget.errors?.required">Budget is required.</div>
+          <div *ngIf="requirementForm.controls.budget.errors?.min">Budget should not be negative.</div>
+        </div>
+        <div
+          *ngIf="requirementForm.controls.budget.errors?.min && (requirementForm.controls.budget.dirty || requirementForm.controls.budget.touched)"
+          class="text-danger">
+          Budget must be positive.
+        </div>
+      </div>
+      <br>
+      <button type="submit" class="btn btn-primary btn-block" [disabled]="requirementForm.invalid">{{ requirementId ?
+        'Update Requirement' : 'Add Requirement' }}</button>
+    </form>
+  </div>
+</div>
+
+<div class="custom-modal" *ngIf="successMessage">
+  <div class="custom-modal-content">
+    <h5 class="custom-modal-title">Success</h5>
+    <p>{{ successMessage }}</p>
+    <button class="btn btn-primary" (click)="closePopup()">Ok</button>
+  </div>
+</div>

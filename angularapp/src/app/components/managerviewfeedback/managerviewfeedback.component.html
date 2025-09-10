@@ -1,0 +1,48 @@
+<div class="container mt-5 feedback-container">
+    <h3 class="text-center">My Feedback</h3>
+    <div class="styled-divider"></div>
+    <table class="table table-bordered table-striped mt-3">
+        <thead class="table-custom-header">
+            <tr>
+                <th>S.No</th>
+                <th>Feedback</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngIf="feedbacks.length === 0">
+                <td colspan="3" class="text-center">Oops! No records found</td>
+            </tr>
+            <tr *ngFor="let feedback of feedbacks; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>{{ feedback.feedbackText }}</td>
+                <td>
+                    <button class="btn btn-success btn-sm me-2 btn-view-trainer"
+                        (click)="showTrainerInfo(feedback.trainer)">View Trainer Info</button>
+                    <button class="btn btn-danger btn-sm" (click)="deleteFeedback(feedback.feedbackId)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="modal fade" id="trainerInfoModal" tabindex="-1" aria-labelledby="trainerInfoModalLabel" aria-hidden="true"
+    [ngClass]="{'show': isTrainerModalVisible}" [ngStyle]="{'display': isTrainerModalVisible ? 'block' : 'none'}">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="trainerInfoModalLabel">Trainer Info</h5>
+                <button type="button" class="btn-close" aria-label="Close" (click)="closeTrainerModal()"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Name:</strong> {{ selectedTrainer?.name }}</p>
+                <p><strong>Expertise:</strong> {{ selectedTrainer?.expertise }}</p>
+                <p><strong>Experience:</strong> {{ selectedTrainer?.experience }}</p>
+                <p><strong>Certification:</strong> {{ selectedTrainer?.certification }}</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-skyblue" (click)="closeTrainerModal()">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
